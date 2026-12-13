@@ -11,7 +11,7 @@ On devices like the Surface Duo running Android 17 with tablet layout enabled at
 Hooks `com.android.launcher3.taskbar.TaskbarView`:
 1. **`calculateMaxNumIcons()`** — ensures the max icon budget is at least `24` so pinned apps and recents never overflow due to narrow width or excessive side margins.
 2. **`getIgnoreCountForTaskbarIcons(int, int, int)`** — always returns `0` so pinned dock apps are never dropped.
-3. **`onLayout(boolean, int, int, int, int)`** — preserves stock `mItemMarginLeftRight` when all icons fit, and dynamically tightens horizontal icon margin when total width exceeds screen width minus `8dp` per side so icons never clip off narrow screens.
+3. **`onLayout(boolean, int, int, int, int)`** — when the pinned/recents/handoff icon containers and dividers do not fit the current width (for example a single-panel portrait Duo), computes a uniform scale for those containers so the whole strip stays visible with `12dp` of padding from each screen edge and stays horizontally centred. When everything fits (dual-screen landscape) the stock icon size is used. On Launcher3 builds without `enable_taskbar_icon_container`, the previous horizontal-margin tightening is used instead.
 
 ## Building
 
